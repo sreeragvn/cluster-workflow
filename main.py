@@ -196,42 +196,186 @@ class ClusteringWorkflow:
 
         # Auto-tune hyperparameters if enabled
         if self.cfg.clustering.get("auto_tune", False):
+            console.print("[bold yellow]🔧 Auto-tuning hyperparameters (this may take a few moments)...[/bold yellow]")
             logger.info("Auto-tuning hyperparameters...")
 
-            # Handle DBSCAN auto-tuning
-            if self.cfg.clustering.algorithm == "dbscan":
+            from src.models.evaluation import (
+                find_optimal_kmeans_params,
+                find_optimal_hierarchical_params,
+                find_optimal_gmm_params,
+                find_optimal_spectral_params,
+                find_optimal_minibatch_kmeans_params,
+                find_optimal_hdbscan_params,
+                find_optimal_birch_params,
+                find_optimal_optics_params,
+                find_optimal_meanshift_params,
+                find_optimal_affinity_propagation_params,
+                find_optimal_autoencoder_kmeans_params,
+                find_optimal_dec_params,
+            )
+
+            algorithm = self.cfg.clustering.algorithm
+            metric = self.cfg.clustering.get("tuning_metric", "silhouette")
+
+            # Route to algorithm-specific tuner
+            if algorithm == "kmeans":
+                optimal_params = find_optimal_kmeans_params(
+                    X,
+                    k_range_min=self.cfg.clustering.get("k_range_min", 2),
+                    k_range_max=self.cfg.clustering.get("k_range_max", 10),
+                    init_options=self.cfg.clustering.get("init_options", None),
+                    metric=metric,
+                    random_state=self.cfg.seed
+                )
+
+            elif algorithm == "dbscan":
                 optimal_params = find_optimal_dbscan_params(
-                    X, method=self.cfg.clustering.get("tuning_metric", "silhouette")
-                )
-                # Convert numpy types to Python types for Omegaconf compatibility
-                self.cfg.clustering.eps = float(optimal_params["eps"])
-                self.cfg.clustering.min_samples = int(optimal_params["min_samples"])
-
-                mlflow.log_param("optimal_eps", optimal_params["eps"])
-                mlflow.log_param("optimal_min_samples", optimal_params["min_samples"])
-                logger.info(
-                    f"Optimal DBSCAN params: eps={optimal_params['eps']:.4f}, "
-                    f"min_samples={optimal_params['min_samples']}"
+                    X, method=metric
                 )
 
-            # Handle k-based algorithms (KMeans, Hierarchical, GMM, etc.)
+            elif algorithm == "hierarchical":
+                optimal_params = find_optimal_hierarchical_params(
+                    X,
+                    k_range_min=self.cfg.clustering.get("k_range_min", 2),
+                    k_range_max=self.cfg.clustering.get("k_range_max", 10),
+                    linkage_options=self.cfg.clustering.get("linkage_options", None),
+                    metric=metric,
+                    random_state=self.cfg.seed
+                )
+
+            elif algorithm == "gaussian_mixture":
+                optimal_params = find_optimal_gmm_params(
+                    X,
+                    k_range_min=self.cfg.clustering.get("k_range_min", 2),
+                    k_range_max=self.cfg.clustering.get("k_range_max", 10),
+                    covariance_options=self.cfg.clustering.get("covariance_options", None),
+                    metric=metric,
+                    random_state=self.cfg.seed
+                )
+
+            elif algorithm == "spectral":
+                optimal_params = find_optimal_spectral_params(
+                    X,
+                    k_range_min=self.cfg.clustering.get("k_range_min", 2),
+                    k_range_max=self.cfg.clustering.get("k_range_max", 10),
+                    affinity_options=self.cfg.clustering.get("affinity_options", None),
+                    metric=metric,
+                    random_state=self.cfg.seed
+                )
+
+            elif algorithm == "minibatch_kmeans":
+                optimal_params = find_optimal_minibatch_kmeans_params(
+                    X,
+                    k_range_min=self.cfg.clustering.get("k_range_min", 2),
+                    k_range_max=self.cfg.clustering.get("k_range_max", 10),
+                    batch_size_options=self.cfg.clustering.get("batch_size_options", None),
+                    metric=metric,
+                    random_state=self.cfg.seed
+                )
+
+            elif algorithm == "hdbscan":
+                optimal_params = find_optimal_hdbscan_params(
+                    X,
+                    min_cluster_size_options=self.cfg.clustering.get("min_cluster_size_options", None),
+                    min_samples_options=self.cfg.clustering.get("min_samples_options", None),
+                    metric=metric,
+                    random_state=self.cfg.seed
+                )
+
+            elif algorithm == "birch":
+                optimal_params = find_optimal_birch_params(
+                    X,
+                    k_range_min=self.cfg.clustering.get("k_range_min", 2),
+                    k_range_max=self.cfg.clustering.get("k_range_max", 10),
+                    threshold_range=self.cfg.clustering.get("threshold_range", None),
+                    n_random_samples=self.cfg.clustering.get("n_random_samples", 40),
+                    metric=metric,
+                    random_state=self.cfg.seed
+                )
+
+            elif algorithm == "optics":
+                optimal_params = find_optimal_optics_params(
+                    X,
+                    min_samples_options=self.cfg.clustering.get("min_samples_options", None),
+                    max_eps_range=self.cfg.clustering.get("max_eps_range", None),
+                    cluster_method_options=self.cfg.clustering.get("cluster_method_options", None),
+                    n_random_samples=self.cfg.clustering.get("n_random_samples", 40),
+                    metric=metric,
+                    random_state=self.cfg.seed
+                )
+
+            elif algorithm == "meanshift":
+                optimal_params = find_optimal_meanshift_params(
+                    X,
+                    bandwidth_range=self.cfg.clustering.get("bandwidth_range", None),
+                    n_random_samples=self.cfg.clustering.get("n_random_samples", 20),
+                    metric=metric,
+                    random_state=self.cfg.seed
+                )
+
+            elif algorithm == "affinity_propagation":
+                optimal_params = find_optimal_affinity_propagation_params(
+                    X,
+                    damping_range=self.cfg.clustering.get("damping_range", (0.5, 0.95)),
+                    preference_percentiles=self.cfg.clustering.get("preference_percentiles", None),
+                    n_random_samples=self.cfg.clustering.get("n_random_samples", 30),
+                    metric=metric,
+                    random_state=self.cfg.seed
+                )
+
+            elif algorithm == "autoencoder_kmeans":
+                optimal_params = find_optimal_autoencoder_kmeans_params(
+                    X,
+                    k_range_min=self.cfg.clustering.get("k_range_min", 2),
+                    k_range_max=self.cfg.clustering.get("k_range_max", 10),
+                    encoding_dim_options=self.cfg.clustering.get("encoding_dim_options", None),
+                    learning_rate_range=self.cfg.clustering.get("learning_rate_range", (0.0001, 0.01)),
+                    n_trials=self.cfg.clustering.get("n_trials", 25),
+                    metric=metric,
+                    random_state=self.cfg.seed
+                )
+
+            elif algorithm == "dec":
+                optimal_params = find_optimal_dec_params(
+                    X,
+                    k_range_min=self.cfg.clustering.get("k_range_min", 2),
+                    k_range_max=self.cfg.clustering.get("k_range_max", 10),
+                    encoding_dim_options=self.cfg.clustering.get("encoding_dim_options", None),
+                    learning_rate_range=self.cfg.clustering.get("learning_rate_range", (0.0001, 0.01)),
+                    update_interval_range=self.cfg.clustering.get("update_interval_range", (100, 200)),
+                    n_trials=self.cfg.clustering.get("n_trials", 20),
+                    metric=metric,
+                    random_state=self.cfg.seed
+                )
+
             else:
-                k_range = range(
-                    self.cfg.clustering.k_range_min,
-                    self.cfg.clustering.k_range_max + 1,
-                )
-                optimal_k = find_optimal_k(
-                    X, k_range, method=self.cfg.clustering.tuning_metric, random_state=self.cfg.seed
-                )
-                logger.info(f"Optimal k: {optimal_k}")
+                logger.warning(f"Auto-tuning not implemented for {algorithm}, skipping...")
+                optimal_params = {}
 
-                # Update config
-                if "n_clusters" in self.cfg.clustering:
-                    self.cfg.clustering.n_clusters = optimal_k
-                elif "n_components" in self.cfg.clustering:
-                    self.cfg.clustering.n_components = optimal_k
+            # Update config with optimal parameters and log to MLflow
+            if optimal_params:
+                # Display optimal parameters to user
+                param_str = ", ".join([f"{k}={v}" for k, v in optimal_params.items() if k not in ['best_score', 'n_clusters']])
+                console.print(f"[green]✓[/green] Optimal parameters found: [cyan]{param_str}[/cyan]")
 
-                mlflow.log_param("optimal_k", optimal_k)
+                for param_name, param_value in optimal_params.items():
+                    if param_name not in ['best_score', 'n_clusters']:  # Skip metadata
+                        # Convert numpy types to Python types for Omegaconf
+                        if hasattr(param_value, 'item'):
+                            param_value = param_value.item()
+
+                        # Update config
+                        if param_name in self.cfg.clustering:
+                            self.cfg.clustering[param_name] = type(self.cfg.clustering[param_name])(param_value)
+                        else:
+                            self.cfg.clustering[param_name] = param_value
+
+                        # Log to MLflow
+                        mlflow.log_param(f"optimal_{param_name}", param_value)
+
+                logger.info(f"Optimal parameters: {optimal_params}")
+
+            console.print("")  # Add blank line for spacing
 
         # Create and fit clustering model
         clustering_params = {

@@ -11,3 +11,6 @@ auto_tune: false  # Automatically find optimal number of clusters
 k_range_min: 2
 k_range_max: 10
 tuning_metric: "silhouette"  # silhouette, calinski_harabasz
+
+# Parameters to tune (used when auto_tune=true)
+affinity_options: ['rbf', 'nearest_neighbors']

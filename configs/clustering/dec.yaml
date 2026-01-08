@@ -22,8 +22,17 @@ random_state: 42
 # device: "cpu"   # Uncomment to force CPU
 # If not specified, automatically uses GPU if available
 
-# Hyperparameter search
+# Hyperparameter search with Optuna (Bayesian optimization)
 auto_tune: false
 k_range_min: 2
 k_range_max: 10
 tuning_metric: "silhouette"  # silhouette, davies_bouldin, or calinski_harabasz
+
+# Optuna-specific tuning parameters
+n_trials: 20  # Number of Optuna trials (conservative for DEC's high cost)
+encoding_dim_options: [10, 20]  # Encoding dimensions to try
+learning_rate_range: [0.0001, 0.01]  # Log-uniform range for learning rate
+update_interval_range: [100, 200]  # Range for update_interval
+
+# Reduced epochs for faster tuning (50 vs 100)
+# These override pretrain_epochs and clustering_epochs when auto_tune=true

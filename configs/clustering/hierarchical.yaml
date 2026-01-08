@@ -10,3 +10,7 @@ metric: null  # euclidean (null for ward)
 auto_tune: false
 k_range_min: 2
 k_range_max: 10
+tuning_metric: "silhouette"  # silhouette, calinski_harabasz, davies_bouldin
+
+# Parameters to tune (used when auto_tune=true)
+linkage_options: ['ward', 'complete', 'average', 'single']  # Linkage methods to try

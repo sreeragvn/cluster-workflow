@@ -12,5 +12,10 @@ k_range_min: 2
 k_range_max: 10
 tuning_metric: "silhouette"  # silhouette, calinski_harabasz, inertia
 
+# Parameters to tune (used when auto_tune=true)
+# threshold_range: [0.1, 2.0]  # Uncomment to manually specify range
+n_random_samples: 40  # Number of random samples for threshold tuning
+
 # Note: BIRCH is memory-efficient and well-suited for large datasets
 # threshold and branching_factor control the tree structure
+# threshold is auto-estimated from data if not specified

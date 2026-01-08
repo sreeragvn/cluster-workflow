@@ -11,3 +11,7 @@ random_state: 42
 auto_tune: false
 k_range_min: 2
 k_range_max: 10
+tuning_metric: "silhouette"  # silhouette, calinski_harabasz, davies_bouldin
+
+# Parameters to tune (used when auto_tune=true)
+covariance_options: ['full', 'tied', 'diag', 'spherical']

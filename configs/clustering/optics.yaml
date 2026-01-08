@@ -9,3 +9,10 @@ cluster_method: "xi"  # xi or dbscan
 
 # Hyperparameter search
 auto_tune: false
+tuning_metric: "silhouette"
+
+# Parameters to tune (used when auto_tune=true)
+min_samples_options: [3, 5, 7, 10, 15, 20]
+# max_eps_range: [0.5, 5.0]  # Uncomment to manually specify range (auto-estimated if not set)
+cluster_method_options: ['xi', 'dbscan']
+n_random_samples: 40  # Number of random samples for random search

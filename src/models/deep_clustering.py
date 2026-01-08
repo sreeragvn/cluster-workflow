@@ -148,7 +148,7 @@ class AutoencoderKMeans(ClusteringModel):
         self.random_state = random_state
 
         # Set device
-        if device is None:
+        if device is None or device == 'auto':
             self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         else:
             self.device = torch.device(device)
@@ -380,7 +380,7 @@ class DEC(ClusteringModel):
         self.random_state = random_state
 
         # Set device
-        if device is None:
+        if device is None or device == 'auto':
             self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         else:
             self.device = torch.device(device)

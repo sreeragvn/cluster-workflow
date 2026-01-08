@@ -5,6 +5,14 @@ algorithm: "meanshift"
 bandwidth: null  # Bandwidth (if null, estimated automatically using estimate_bandwidth)
 bin_seeding: true  # Use bin seeding for faster computation
 
-# Note: Mean Shift automatically determines the number of clusters
-# No hyperparameter tuning needed as bandwidth is auto-estimated
+# Hyperparameter search
 auto_tune: false
+tuning_metric: "silhouette"
+
+# Parameters to tune (used when auto_tune=true)
+# bandwidth_range: [0.5, 3.0]  # Uncomment to manually specify range
+n_random_samples: 20  # Number of random samples for bandwidth tuning
+
+# Note: Mean Shift automatically determines the number of clusters
+# Bandwidth is auto-estimated from data if not specified
+# Extreme cluster counts (<2 or >15) are penalized during tuning

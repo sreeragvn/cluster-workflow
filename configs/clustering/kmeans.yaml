@@ -9,7 +9,10 @@ max_iter: 300
 random_state: 42
 
 # Hyperparameter search
-auto_tune: false  # Automatically find optimal k
+auto_tune: false  # Automatically find optimal k and init method
 k_range_min: 2
 k_range_max: 10
 tuning_metric: "silhouette"  # silhouette, calinski_harabasz, inertia
+
+# Parameters to tune (used when auto_tune=true)
+init_options: ['k-means++', 'random']  # Init methods to try during tuning

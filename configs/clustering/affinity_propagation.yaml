@@ -9,6 +9,13 @@ random_state: 42
 
 # Hyperparameter search
 auto_tune: false
+tuning_metric: "silhouette"
+
+# Parameters to tune (used when auto_tune=true)
+damping_range: [0.5, 0.95]
+preference_percentiles: [5, 25, 50, 75, 95]  # Percentiles for preference calculation
+n_random_samples: 30  # Number of random samples
 
 # Note: Affinity Propagation automatically determines the number of clusters
 # by finding exemplar points in the dataset
+# Extreme cluster counts (<2 or >15) are penalized during tuning
