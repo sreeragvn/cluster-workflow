@@ -1,0 +1,11 @@
+# OPTICS clustering configuration
+algorithm: "optics"
+
+# Algorithm parameters
+min_samples: 5
+max_eps: 999999.0  # Very large number approximates infinity (no practical maximum distance limit)
+metric: "euclidean"  # euclidean, manhattan, cosine, etc.
+cluster_method: "xi"  # xi or dbscan
+
+# Hyperparameter search
+auto_tune: false

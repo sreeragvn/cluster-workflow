@@ -1,0 +1,11 @@
+# DBSCAN clustering configuration
+algorithm: "dbscan"
+
+# Algorithm parameters
+eps: 1.5  # Improved default for scaled data (auto-tuned if auto_tune=true)
+min_samples: 3  # Minimum points to form a cluster
+metric: "euclidean"
+
+# Hyperparameter search
+auto_tune: false  # Automatically find optimal eps and min_samples
+tuning_metric: "silhouette"  # silhouette or n_clusters

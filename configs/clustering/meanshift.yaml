@@ -1,0 +1,10 @@
+# Mean Shift clustering configuration
+algorithm: "meanshift"
+
+# Algorithm parameters
+bandwidth: null  # Bandwidth (if null, estimated automatically using estimate_bandwidth)
+bin_seeding: true  # Use bin seeding for faster computation
+
+# Note: Mean Shift automatically determines the number of clusters
+# No hyperparameter tuning needed as bandwidth is auto-estimated
+auto_tune: false

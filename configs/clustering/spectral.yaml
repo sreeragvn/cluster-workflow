@@ -1,0 +1,13 @@
+# Spectral clustering configuration
+algorithm: "spectral"
+
+# Algorithm parameters
+n_clusters: 3
+affinity: "rbf"  # rbf, nearest_neighbors, or precomputed
+random_state: 42
+
+# Hyperparameter search
+auto_tune: false  # Automatically find optimal number of clusters
+k_range_min: 2
+k_range_max: 10
+tuning_metric: "silhouette"  # silhouette, calinski_harabasz

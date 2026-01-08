@@ -1,0 +1,34 @@
+# Main configuration file
+defaults:
+  - data: default
+  - preprocessing: default
+  - clustering: kmeans
+  - visualization: default
+  - _self_
+
+# Paths
+paths:
+  data_dir: "data"
+  raw_data_dir: "${paths.data_dir}/raw"
+  processed_data_dir: "${paths.data_dir}/processed"
+  results_dir: "${paths.data_dir}/results"
+  logs_dir: "logs"
+
+# Experiment tracking
+experiment:
+  name: "clustering_experiment"
+  run_name: null  # Will be auto-generated if null
+  tracking_uri: "mlruns"
+
+# Random seed for reproducibility
+seed: 42
+
+# Workflow steps to execute
+workflow:
+  load_data: true
+  investigate: true
+  preprocess: true
+  feature_engineering: false
+  clustering: true
+  evaluation: true
+  visualization: true

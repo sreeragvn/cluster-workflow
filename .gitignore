@@ -1,0 +1,66 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Data (keep raw data, ignore processed/results/comparison)
+data/processed/*
+data/results/*
+data/comparison/*
+!data/processed/.gitkeep
+!data/results/.gitkeep
+!data/comparison/.gitkeep
+
+# MLflow
+mlruns/
+mlartifacts/
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+# Ignore all notebooks except examples
+*.ipynb
+!notebooks/example_*.ipynb
+
+# Hydra
+outputs/
+multirun/
+.hydra/
+
+# Pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Mypy
+.mypy_cache/
+
+# Ruff
+.ruff_cache/
+
+# Temporary files
+*.tmp
+*.bak
+*.swp

@@ -1,0 +1,13 @@
+# Gaussian Mixture Model clustering configuration
+algorithm: "gaussian_mixture"
+
+# Algorithm parameters
+n_components: 3
+covariance_type: "full"  # full, tied, diag, spherical
+max_iter: 100
+random_state: 42
+
+# Hyperparameter search
+auto_tune: false
+k_range_min: 2
+k_range_max: 10

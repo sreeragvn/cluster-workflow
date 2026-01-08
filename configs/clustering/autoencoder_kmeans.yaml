@@ -1,0 +1,26 @@
+# Autoencoder + K-Means clustering configuration
+algorithm: "autoencoder_kmeans"
+
+# Clustering parameters
+n_clusters: 3
+
+# Autoencoder architecture
+encoding_dim: 10  # Dimension of latent space
+# hidden_dims: [500, 500, 2000]  # Optional: custom hidden layer dimensions
+
+# Training parameters
+pretrain_epochs: 100  # Epochs for autoencoder pretraining
+batch_size: 256
+learning_rate: 0.001
+random_state: 42
+
+# Device configuration
+# device: "cuda"  # Uncomment to force GPU
+# device: "cpu"   # Uncomment to force CPU
+# If not specified, automatically uses GPU if available
+
+# Hyperparameter search
+auto_tune: false
+k_range_min: 2
+k_range_max: 10
+tuning_metric: "silhouette"  # silhouette, davies_bouldin, or calinski_harabasz

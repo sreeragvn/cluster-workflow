@@ -1,0 +1,56 @@
+[project]
+name = "work-flow-clustering"
+version = "0.1.0"
+description = "Scalable and repeatable clustering workflow for tabular data"
+readme = "README.md"
+requires-python = ">=3.9,<3.10"
+dependencies = [
+    "pandas>=2.0.0",
+    "numpy>=1.24.0",
+    "scikit-learn>=1.3.0",
+    "matplotlib>=3.7.0",
+    "seaborn>=0.12.0",
+    "click>=8.1.0",
+    "hydra-core>=1.3.0",
+    "mlflow>=2.8.0",
+    "plotly>=5.17.0",
+    "scipy>=1.11.0",
+    "umap-learn>=0.5.4",
+    "hdbscan>=0.8.33",
+    "yellowbrick>=1.5",
+    "rich>=13.7.0",
+    "torch>=2.0.0",
+    "torchvision>=0.15.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "black>=23.7.0",
+    "ruff>=0.0.285",
+    "mypy>=1.5.0",
+    "ipykernel>=6.25.0",
+    "jupyter>=1.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[tool.black]
+line-length = 100
+target-version = ["py39"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+select = ["E", "F", "I", "N", "W"]
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true

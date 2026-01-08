@@ -1,0 +1,12 @@
+# Hierarchical clustering configuration
+algorithm: "hierarchical"
+
+# Algorithm parameters
+n_clusters: 3
+linkage: "ward"  # ward, complete, average, single
+metric: null  # euclidean (null for ward)
+
+# Hyperparameter search
+auto_tune: false
+k_range_min: 2
+k_range_max: 10

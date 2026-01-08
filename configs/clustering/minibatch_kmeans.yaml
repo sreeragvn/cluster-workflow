@@ -1,0 +1,18 @@
+# Mini-Batch K-Means clustering configuration
+algorithm: "minibatch_kmeans"
+
+# Algorithm parameters
+n_clusters: 3
+batch_size: 100  # Size of mini-batches
+max_iter: 100
+n_init: 3  # Number of random initializations
+random_state: 42
+
+# Hyperparameter search
+auto_tune: false
+k_range_min: 2
+k_range_max: 10
+tuning_metric: "silhouette"  # silhouette, calinski_harabasz, inertia
+
+# Note: Mini-Batch K-Means is much faster than regular K-Means
+# and well-suited for large datasets (> 10,000 samples)

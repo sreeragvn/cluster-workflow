@@ -1,0 +1,21 @@
+# Visualization configuration
+
+# Dimensionality reduction methods for visualization
+methods:
+  - pca
+  - tsne
+  # - umap  # Uncomment to include UMAP
+
+# Plot types to generate
+plots:
+  scatter_2d: true
+  scatter_3d: true
+  cluster_sizes: true
+  silhouette_analysis: true
+  feature_distributions: true
+  cluster_profiles: true
+  pairwise_features: true
+
+# Plot parameters
+max_features_pairplot: 4  # Maximum features for pairplot
+dpi: 150

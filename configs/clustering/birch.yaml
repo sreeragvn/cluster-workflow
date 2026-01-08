@@ -1,0 +1,16 @@
+# BIRCH clustering configuration
+algorithm: "birch"
+
+# Algorithm parameters
+n_clusters: 3
+threshold: 0.5  # Radius of the subcluster
+branching_factor: 50  # Maximum number of CF subclusters in each node
+
+# Hyperparameter search
+auto_tune: false
+k_range_min: 2
+k_range_max: 10
+tuning_metric: "silhouette"  # silhouette, calinski_harabasz, inertia
+
+# Note: BIRCH is memory-efficient and well-suited for large datasets
+# threshold and branching_factor control the tree structure

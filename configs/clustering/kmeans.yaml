@@ -1,0 +1,15 @@
+# K-Means clustering configuration
+algorithm: "kmeans"
+
+# Algorithm parameters
+n_clusters: 3
+init: "k-means++"  # Initialization method: 'k-means++' (smart) or 'random'
+n_init: 10  # Number of times algorithm runs with different seeds
+max_iter: 300
+random_state: 42
+
+# Hyperparameter search
+auto_tune: false  # Automatically find optimal k
+k_range_min: 2
+k_range_max: 10
+tuning_metric: "silhouette"  # silhouette, calinski_harabasz, inertia

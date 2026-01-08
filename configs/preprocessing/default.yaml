@@ -1,0 +1,29 @@
+# Preprocessing configuration
+
+# Missing value handling
+handle_missing: true
+numerical_strategy: "mean"  # mean, median, most_frequent
+categorical_strategy: "most_frequent"  # most_frequent, constant
+
+# Outlier removal
+remove_outliers: false
+outlier_method: "iqr"  # iqr, zscore
+outlier_threshold: 1.5  # 1.5 for IQR, 3.0 for zscore
+
+# Categorical encoding
+encode_categorical: true
+encoding_type: "label"  # label, onehot
+drop_first: true  # For one-hot encoding
+
+# Low variance feature removal
+remove_low_variance: false
+variance_threshold: 0.01
+
+# Correlated feature removal
+remove_correlated: false  # Enable to remove highly correlated features
+correlation_threshold: 0.9  # Remove features with |correlation| > this value
+correlation_method: "pearson"  # pearson, spearman, kendall
+
+# Feature scaling (should be done AFTER feature removal)
+scale_features: true
+scaling_method: "standard"  # standard, minmax

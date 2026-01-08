@@ -1,0 +1,11 @@
+# HDBSCAN clustering configuration
+algorithm: "hdbscan"
+
+# Algorithm parameters
+min_cluster_size: 5
+min_samples: 5
+metric: "euclidean"
+cluster_selection_method: "eom"  # eom, leaf
+
+# Hyperparameter search
+auto_tune: false

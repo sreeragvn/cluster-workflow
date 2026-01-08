@@ -1,0 +1,10 @@
+# Data loading configuration
+data_path: "data/raw/crime_data.csv"
+file_format: "csv"  # csv, excel, parquet, json
+
+# Column configuration
+target_column: null  # Column to exclude from clustering (e.g., ground truth labels)
+exclude_columns: []  # List of columns to exclude from analysis
+
+# Data validation
+validate_on_load: true

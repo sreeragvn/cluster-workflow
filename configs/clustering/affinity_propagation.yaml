@@ -1,0 +1,14 @@
+# Affinity Propagation clustering configuration
+algorithm: "affinity_propagation"
+
+# Algorithm parameters
+damping: 0.5  # Damping factor between 0.5 and 1.0
+max_iter: 200  # Maximum number of iterations
+convergence_iter: 15  # Number of iterations with no change for convergence
+random_state: 42
+
+# Hyperparameter search
+auto_tune: false
+
+# Note: Affinity Propagation automatically determines the number of clusters
+# by finding exemplar points in the dataset
